@@ -63,7 +63,7 @@ def treeify(asset_buckets, accapi):
             yield s.rsplit('_', i)[0]
 
     root = AssetClassNode('Total')
-    root.balance = 0
+    root.balance = Decimal(0)
     # The entire asset class tree has to be in a single currency (so they're all comparable). We store this
     # one currency in the root node.
     root.currency = accapi.get_operating_currencies()[0]
@@ -73,7 +73,7 @@ def treeify(asset_buckets, accapi):
             new_node = node.find_child(p)
             if not new_node:
                 new_node = AssetClassNode(p)
-                new_node.balance = 0
+                new_node.balance = Decimal(0)
                 node.add_child(new_node)
             node = new_node
         node.balance = balance
